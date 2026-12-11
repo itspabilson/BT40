@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyển đổi Dark Mode</title>
+  <style>
+    /* Giao diện sáng (mặc định) */
+    body {
+      background-color: #ffffff;
+      color: #222222;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      padding: 40px;
+    }
+
+    /* Giao diện tối khi body có class "dark" */
+    body.dark {
+      background-color: #121212;
+      color: #f5f5f5;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập T4: Chuyển đổi Dark Mode</h1>
+  <p>Nhấn nút bên dưới để chuyển đổi giữa giao diện sáng và tối.</p>
+  <button id="toggle-btn">Chuyển sang Dark Mode</button>
+
+  <script>
+    const toggleBtn = document.getElementById("toggle-btn");
+
+    toggleBtn.addEventListener("click", function () {
+      // Thêm class "dark" nếu chưa có, hoặc xóa nếu đã có
+      document.body.classList.toggle("dark");
+    });
+  </script>
+</body>
+</html>

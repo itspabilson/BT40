@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xử lý sự kiện bàn phím</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #movable-box {
+      position: absolute;
+      top: 160px;
+      left: 40px;
+      width: 140px;
+      height: 140px;
+      background-color: #2c3e50;
+      color: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      transition: top 0.1s linear;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập K6: Xử Lý Sự Kiện Bàn Phím</h1>
+  <p>Bấm phím mũi tên <strong>LÊN (↑)</strong> hoặc <strong>XUỐNG (↓)</strong> để di chuyển khối hộp.</p>
+  <p id="pos-display">Tọa độ Top: 160px</p>
+
+  <div id="movable-box">Dùng phím ↑ / ↓</div>
+
+  <script>
+    const box = document.getElementById("movable-box");
+    const posDisplay = document.getElementById("pos-display");
+
+    let posY = 160; // Vị trí dọc ban đầu (px)
+    const step = 20; // Khoảng cách mỗi lần dịch chuyển (px)
+
+    function handleKeyDown(e) {
+      if (e.key === "ArrowUp") {
+        e.preventDefault(); // Ngăn trình duyệt cuộn trang khi bấm mũi tên
+        posY = Math.max(0, posY - step);
+        box.style.top = `${posY}px`;
+        posDisplay.textContent = `Tọa độ Top: ${posY}px`;
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        posY += step;
+        box.style.top = `${posY}px`;
+        posDisplay.textContent = `Tọa độ Top: ${posY}px`;
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+  </script>
+</body>
+</html>

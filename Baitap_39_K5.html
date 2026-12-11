@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kéo thả phần tử (Drag and Drop)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #draggable-box {
+      position: absolute;
+      top: 120px;
+      left: 40px;
+      width: 160px;
+      height: 160px;
+      background-color: #2c3e50;
+      color: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      transition: box-shadow 0.2s, background-color 0.2s;
+    }
+
+    #draggable-box.dragging {
+      cursor: grabbing;
+      background-color: #1a252f;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập K5: Kéo Thả (Drag and Drop)</h1>
+  <p>Nhấn giữ chuột vào khối vuông bên dưới và kéo đến vị trí mới.</p>
+
+  <div id="draggable-box">Kéo thả tôi!</div>
+
+  <script>
+    const box = document.getElementById("draggable-box");
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    // 1. Bắt đầu kéo khi nhấn chuột xuống phần tử
+    box.addEventListener("mousedown", function (e) {
+      isDragging = true;
+      box.classList.add("dragging");
+
+      // Tính khoảng cách từ điểm bấm chuột tới mép trái và mép trên của hộp
+      const rect = box.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+    });
+
+    // 2. Cập nhật tọa độ liên tục khi di chuyển chuột
+    document.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+
+      const newLeft = e.clientX - offsetX;
+      const newTop = e.clientY - offsetY;
+
+      box.style.left = `${newLeft}px`;
+      box.style.top = `${newTop}px`;
+    });
+
+    // 3. Kết thúc kéo khi nhả nút chuột
+    document.addEventListener("mouseup", function () {
+      if (!isDragging) return;
+
+      isDragging = false;
+      box.classList.remove("dragging");
+    });
+  </script>
+</body>
+</html>

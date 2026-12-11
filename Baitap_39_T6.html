@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra số chẵn/lẻ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    input, button {
+      padding: 10px 14px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #888;
+    }
+
+    button {
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    #result {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập T6: Kiểm tra số chẵn/lẻ</h1>
+  <input type="number" id="number-input" placeholder="Nhập một số nguyên...">
+  <button id="check-btn">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    const numberInput = document.getElementById("number-input");
+    const checkBtn = document.getElementById("check-btn");
+    const result = document.getElementById("result");
+
+    checkBtn.addEventListener("click", function () {
+      const rawValue = numberInput.value.trim();
+
+      // Kiểm tra nếu ô nhập đang trống
+      if (rawValue === "") {
+        result.textContent = "Vui lòng nhập một số!";
+        return;
+      }
+
+      const num = Number(rawValue);
+
+      // Khái niệm chẵn/lẻ chỉ áp dụng cho số nguyên
+      if (!Number.isInteger(num)) {
+        result.textContent = "Vui lòng nhập số nguyên hợp lệ!";
+        return;
+      }
+
+      // Kiểm tra chia hết cho 2
+      if (num % 2 === 0) {
+        result.textContent = "Số chẵn";
+      } else {
+        result.textContent = "Số lẻ";
+      }
+    });
+  </script>
+</body>
+</html>

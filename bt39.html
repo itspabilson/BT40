@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ Bài tập Lập trình Web - BT39</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #ffffff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .student-info {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 22px;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .menu-bar {
+      background-color: #0f172a;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .menu-bar a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .menu-bar a:hover,
+    .menu-bar a.highlight {
+      background-color: #0f766e;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h2 {
+      color: #0f766e;
+      font-size: 20px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #ccfbf1;
+      padding-bottom: 8px;
+    }
+
+    .link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-list a {
+      display: block;
+      padding: 10px 14px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #0f172a;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .link-list a:hover {
+      background-color: #ccfbf1;
+      border-color: #0f766e;
+      color: #115e59;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>CỔNG TỔNG HỢP BÀI TẬP LẬP TRÌNH WEB</h1>
+    <p>Học phần Lập trình Web - Mã Đề EG01</p>
+    <div class="student-info">
+      <strong>Họ và tên:</strong> Nguyễn Ngọc Anh Thi &nbsp;|&nbsp;
+      <strong>MSSV:</strong> 231A290066
+    </div>
+  </header>
+
+  <nav class="menu-bar">
+    <a href="index.html" class="highlight">Đồ án ClinicCare (Đề EG01)</a>
+    <a href="C:\Users\Thinkbook\Downloads\231A290066_NguyenNgocAnhThi_BT40\KetquaBaitap37.png">Bài tập 37</a>
+    <a href="C:\Users\Thinkbook\Downloads\231A290066_NguyenNgocAnhThi_BT40\KetquaBaitap38">Bài tập 38</a>
+    <a href="#nhom-t">Nhóm bài T4 – T8</a>
+    <a href="#nhom-k">Nhóm bài K4 – K8</a>
+  </nav>
+
+  <main class="container">
+    <div class="grid">
+      <!-- Nhóm bài tập T4 - T8 -->
+      <section id="nhom-t" class="card">
+        <h2>Kết quả Bài tập T4 – T8</h2>
+        <ul class="link-list">
+          <li><a href="Baitap_39_T4.html" target="_blank">Bài tập T4: Chuyển đổi Dark Mode</a></li>
+          <li><a href="Baitap_39_T5.html" target="_blank">Bài tập T5: Đồng hồ đếm ngược</a></li>
+          <li><a href="Baitap_39_T6.html" target="_blank">Bài tập T6: Kiểm tra số chẵn/lẻ</a></li>
+          <li><a href="Baitap_39_T7.html" target="_blank">Bài tập T7: Tính tổng mảng</a></li>
+          <li><a href="Baitap_39_T8.html" target="_blank">Bài tập T8: Tạo bảng cửu chương</a></li>
+        </ul>
+      </section>
+
+      <!-- Nhóm bài tập K4 - K8 -->
+      <section id="nhom-k" class="card">
+        <h2>Kết quả Bài tập K4 – K8</h2>
+        <ul class="link-list">
+          <li><a href="Baitap_39_K4.html" target="_blank">Bài tập K4: Phân trang danh sách</a></li>
+          <li><a href="Baitap_39_K5.html" target="_blank">Bài tập K5: Kéo thả (Drag and Drop)</a></li>
+          <li><a href="Baitap_39_K6.html" target="_blank">Bài tập K6: Xử lý sự kiện bàn phím</a></li>
+          <li><a href="Baitap_39_K7.html" target="_blank">Bài tập K7: Hiệu ứng Parallax Scrolling</a></li>
+          <li><a href="Baitap_39_K8.html" target="_blank">Bài tập K8: Tính chỉ số BMI và phân loại</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính tổng mảng</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    .result {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập T7: Tính tổng mảng</h1>
+  <p id="array-display"></p>
+  <p id="sum-result" class="result"></p>
+
+  <script>
+    const numbers = [1, 5, 10, 2];
+
+    // Tính tổng các phần tử bằng phương thức reduce()
+    const total = numbers.reduce(function (sum, current) {
+      return sum + current;
+    }, 0);
+
+    // Hiển thị mảng và kết quả lên màn hình
+    document.getElementById("array-display").textContent = "Mảng số: [" + numbers.join(", ") + "]";
+    document.getElementById("sum-result").textContent = "Tổng các phần tử: " + total;
+  </script>
+</body>
+</html>

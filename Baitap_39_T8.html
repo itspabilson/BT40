@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạo bảng cửu chương</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+    }
+
+    #multiplication-table {
+      margin-top: 16px;
+      padding: 16px 24px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: fit-content;
+      background-color: #f9f9f9;
+    }
+
+    #multiplication-table p {
+      margin: 6px 0;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập T8: Bảng cửu chương số 7</h1>
+  <div id="multiplication-table"></div>
+
+  <script>
+    const number = 7;
+    const tableContainer = document.getElementById("multiplication-table");
+
+    for (let i = 1; i <= 10; i++) {
+      const row = document.createElement("p");
+      row.textContent = `${number} x ${i} = ${number * i}`;
+      tableContainer.appendChild(row);
+    }
+  </script>
+</body>
+</html>

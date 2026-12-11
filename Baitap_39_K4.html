@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân trang danh sách</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 500px;
+    }
+
+    #item-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #item-list li {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    #item-list li:last-child {
+      border-bottom: none;
+    }
+
+    #pagination {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #pagination button {
+      padding: 8px 14px;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #ffffff;
+    }
+
+    #pagination button.active {
+      background-color: #2c3e50;
+      color: #ffffff;
+      border-color: #2c3e50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập K4: Phân trang danh sách</h1>
+  <ul id="item-list"></ul>
+  <div id="pagination"></div>
+
+  <script>
+    // Tạo mảng dữ liệu mẫu gồm 50 mục
+    const items = Array.from({ length: 50 }, (_, index) => `Mục số ${index + 1}`);
+
+    const itemsPerPage = 10;
+    let currentPage = 1;
+    const totalPages = Math.ceil(items.length / itemsPerPage);
+
+    const listContainer = document.getElementById("item-list");
+    const paginationContainer = document.getElementById("pagination");
+
+    // Hàm hiển thị các mục thuộc trang được chọn
+    function renderList(page) {
+      listContainer.innerHTML = "";
+
+      const startIndex = (page - 1) * itemsPerPage;
+      const endIndex = startIndex + itemsPerPage;
+      const pageItems = items.slice(startIndex, endIndex);
+
+      pageItems.forEach(function (item) {
+        const li = document.createElement("li");
+        li.textContent = item;
+        listContainer.appendChild(li);
+      });
+    }
+
+    // Hàm tạo các nút số trang
+    function renderPagination() {
+      paginationContainer.innerHTML = "";
+
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i;
+
+        if (i === currentPage) {
+          btn.classList.add("active");
+        }
+
+        btn.addEventListener("click", function () {
+          currentPage = i;
+          renderList(currentPage);
+          renderPagination();
+        });
+
+        paginationContainer.appendChild(btn);
+      }
+    }
+
+    // Khởi tạo hiển thị trang đầu tiên
+    renderList(currentPage);
+    renderPagination();
+  </script>
+</body>
+</html>

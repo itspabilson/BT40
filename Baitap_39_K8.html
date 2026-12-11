@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tính Chỉ Số BMI và Phân Loại</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 420px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #ffffff;
+      background-color: #2c3e50;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    button:hover {
+      background-color: #1a252f;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      background-color: #f4f6f8;
+      font-size: 17px;
+      line-height: 1.5;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bài tập K8: Tính Chỉ Số BMI</h1>
+
+  <div class="form-group">
+    <label for="weight">Cân nặng (kg):</label>
+    <input type="number" id="weight" step="0.1" placeholder="Ví dụ: 65">
+  </div>
+
+  <div class="form-group">
+    <label for="height">Chiều cao (m):</label>
+    <input type="number" id="height" step="0.01" placeholder="Ví dụ: 1.70">
+  </div>
+
+  <button type="button" id="calc-btn">Tính BMI</button>
+
+  <div id="result"></div>
+
+  <script>
+    const weightInput = document.getElementById("weight");
+    const heightInput = document.getElementById("height");
+    const calcBtn = document.getElementById("calc-btn");
+    const resultBox = document.getElementById("result");
+
+    function calculateBMI(weight, height) {
+      const bmi = weight / (height * height);
+      let category = "";
+      let color = "";
+
+      if (bmi < 18.5) {
+        category = "Thiếu cân";
+        color = "#d97706";
+      } else if (bmi < 25) {
+        category = "Bình thường";
+        color = "#15803d";
+      } else if (bmi < 30) {
+        category = "Thừa cân";
+        color = "#ea580c";
+      } else {
+        category = "Béo phì";
+        color = "#dc2626";
+      }
+
+      return {
+        value: bmi.toFixed(1),
+        category: category,
+        color: color
+      };
+    }
+
+    calcBtn.addEventListener("click", function () {
+      const weight = parseFloat(weightInput.value);
+      const height = parseFloat(heightInput.value);
+
+      resultBox.style.display = "block";
+
+      if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        resultBox.style.color = "#dc2626";
+        resultBox.textContent = "Vui lòng nhập cân nặng và chiều cao lớn hơn 0!";
+        return;
+      }
+
+      const bmiResult = calculateBMI(weight, height);
+
+      resultBox.style.color = "#222222";
+      resultBox.innerHTML = `
+        Chỉ số BMI của bạn: <strong>${bmiResult.value}</strong><br>
+        Phân loại: <strong style="color: ${bmiResult.color}">${bmiResult.category}</strong>
+      `;
+    });
+  </script>
+</body>
+</html>
